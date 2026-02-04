@@ -1,0 +1,36 @@
+# Docker
+.env
+docker-compose.override.yml
+
+# PostgreSQL data
+postgres-data/
+
+# Delphi/Pascal
+*.dcu
+*.exe
+*.dll
+*.bak
+*.~*
+*.local
+*.identcache
+*.stat
+__history/
+__recovery/
+*.o
+*.ppu
+*.compiled
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Claude
+.claude/

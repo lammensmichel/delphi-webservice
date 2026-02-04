@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # Base de données PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    container_name: delphi-postgres
+    environment:
+      POSTGRES_USER: delphi
+      POSTGRES_PASSWORD: delphi123
+      POSTGRES_DB: delphi_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U delphi -d delphi_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Web Service Free Pascal
+  webservice:
+    build: .
+    container_name: delphi-webservice
+    ports:
+      - "8080:8080"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: delphi
+      DB_PASSWORD: delphi123
+      DB_NAME: delphi_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
